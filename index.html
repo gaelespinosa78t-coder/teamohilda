@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TeAmoHilda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fuente manuscrita elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-top: 40px;
+            color: black;
+            letter-spacing: 2px;
+        }
+
+        img {
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            margin: 25px auto;
+            display: block;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin: 20px;
+            color: black;
+            padding-bottom: 60px;
+        }
+
+        /* Corazones animados */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Te Amo Hilda</h1>
+
+    <img src="hilda.jpg" alt="Hilda">
+
+    <p>
+        vamos a vernos una ultima vez, y no me vayas a decir que que no tienes nada que pensar porque te saco la cera de tus oidos, eh
+    </p>
+
+    <script>
+        const hearts = ["❤️","💖","💕","💗"];
+
+        setInterval(() => {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (20 + Math.random() * 20) + "px";
+            h.style.animationDuration = (6 + Math.random() * 4) + "s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 8000);
+        }, 500);
+    </script>
+
+</body>
+</html>
